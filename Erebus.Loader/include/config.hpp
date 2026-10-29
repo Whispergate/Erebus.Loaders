@@ -69,7 +69,7 @@
 // Injection technique:
 // 1 = NtMapViewOfSection  - Section mapping injection (Remote)
 // 2 = CreateFiber         - Fiber-based execution (Self) - requires shellcode ABI compliance
-// 3 = EarlyCascade        - Early Bird APC injection via NtQueueApcThread (Remote)
+// 3 = EarlyCascade        - Shim engine callback hijack (g_pfnSE_DllLoaded) + intra-process APC at NtTestAlert (Remote)
 // 4 = PoolParty           - Worker Factory thread pool injection (Remote)
 // 5 = NtQueueApcThread    - Vanilla NtQueueApcThread Early Bird with jittered post-APC delay (Remote)
 // 6 = ModuleStomp          - Map legitimate DLL, overwrite .text; VAD shows file-backed (Self)
